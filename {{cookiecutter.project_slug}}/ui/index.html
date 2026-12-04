@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{{cookiecutter.project_name}}</title>
+        <title>{{ cookiecutter.project_name | e }}</title>
         <style>
             :root {
                 --bg: #1a1a1a;
@@ -136,8 +136,8 @@
         </style>
     </head>
     <body>
-        <h1>{{cookiecutter.project_name}}</h1>
-        <div id="subtitle">{{cookiecutter.project_subtitle}}</div>
+        <h1>{{ cookiecutter.project_name | e }}</h1>
+        <div id="subtitle">{{ cookiecutter.project_subtitle | e }}</div>
         <div id="params"></div>
         <div id="status">Connecting...</div>
 
@@ -155,7 +155,7 @@
                 const cont = document.getElementById("params");
 
                 params.forEach((p) => {
-                    const [name, type, def, min, max, choices] = p;
+                    const [name, type, , min, max, choices] = p;
                     const wrap = document.createElement("div");
                     wrap.className = "param";
 
@@ -167,7 +167,8 @@
                     let control = "";
 
                     if (type === "float" || type === "int") {
-                        const step = type === "int" ? 1 : 0.01;
+                        // Floats get 1000 steps across their range, whatever its size
+                        const step = type === "int" ? 1 : (max - min) / 1000;
                         control = `<input type="range" id="ctrl-${name}"
         min="${min}" max="${max}" step="${step}" value="${state[name]}"/>`;
                     } else if (type === "bool") {

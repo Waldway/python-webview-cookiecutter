@@ -1,13 +1,13 @@
 [project]
-name = "{{cookiecutter.project_slug}}"
+name = "{{ cookiecutter.project_slug }}"
 version = "0.1.0"
+description = {{ cookiecutter.project_subtitle | jsonify }}
 requires-python = ">=3.11"
 dependencies = [
-    "sounddevice",
-    "numpy",
-    "pywebview",
-    "soundfile",
+    "numpy>=2.0",
+    "sounddevice>=0.5",
+    "soundfile>=0.13",
+    "pywebview>=6.0; sys_platform != 'linux'",
+    # Linux has no default backend; this pulls in Qt. Swap for pywebview[gtk] if you prefer GTK.
+    "pywebview[qt]>=6.0; sys_platform == 'linux'",
 ]
-
-[project.scripts]
-dsp = "main:main"
