@@ -10,7 +10,7 @@ Parameters are exposed to a simple, clean webview UI automatically. DSP logic li
 
 - [uv](https://docs.astral.sh/uv/)
 - [cookiecutter](https://cookiecutter.readthedocs.io) — `uv tool install cookiecutter`
-- macOS or Linux
+- macOS or Linux (on Linux the generated project installs pywebview's Qt backend)
 
 ## Usage
 
@@ -21,20 +21,20 @@ uv sync
 uv run main.py
 ```
 
+You are asked for a project name, a subtitle, a sample rate (44.1 / 48 / 88.2 / 96 kHz) and a block size (64–1024). The folder name is derived from the project name.
+
 ## What you get
 
 - `main.py` — audio stream setup + webview launch, with optional `--record` and `--setup` flags
 - `processor.py` — define your parameters and DSP logic here, nothing else needed
 - `ui/index.html` — UI generated automatically from your parameter definitions
-- `config.json` — saved device config, auto-prompted on first run
-- `recordings/` — timestamped 24-bit WAV output via `--record`
+- `config.json` — saved device config (by device name), prompted on first run or with `--setup`
+- `recordings/` — timestamped 24-bit WAV output via `--record`, written to disk while streaming
 - `.zed/tasks.json` — ready-to-run tasks for Zed editor
 
 ## Adding parameters
 
 Open `processor.py` and edit `PARAMS`. The webview builds itself from this list at runtime:
-
-
 
 ```python
 # Format: (name, type, default, min, max)          for float / int

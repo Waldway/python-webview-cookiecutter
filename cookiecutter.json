@@ -1,7 +1,7 @@
 {
   "project_name": "My DSP Prototype",
-  "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-') }}",
+  "project_slug": "{{ cookiecutter.project_name | slugify }}",
   "project_subtitle": "DSP Prototype",
-  "sample_rate": 48000,
-  "block_size": 256
+  "sample_rate": ["48000", "44100", "88200", "96000"],
+  "block_size": ["256", "64", "128", "512", "1024"]
 }
