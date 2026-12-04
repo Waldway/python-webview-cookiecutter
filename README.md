@@ -15,7 +15,7 @@ Parameters are exposed to a simple, clean webview UI automatically. DSP logic li
 ## Usage
 
 ```bash
-cookiecutter gh:vewilya/python-webview-cookiecutter
+cookiecutter gh:Waldway/python-webview-cookiecutter
 cd your-project-slug
 uv sync
 uv run main.py
